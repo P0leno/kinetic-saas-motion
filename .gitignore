@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+edit_analysis/
+*.wav
+*.mp4

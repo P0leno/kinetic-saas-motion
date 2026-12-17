@@ -1,0 +1,132 @@
+/* Kinetic SaaS Motion & Editing Tokens (30fps reference reel) */
+:root {
+  /* Backgrounds & Polarity Stages */
+  --ksm-bg-void: #060606;
+  --ksm-bg-stage-center: #101012;
+  --ksm-bg-cream-center: #eee5d8;
+  --ksm-bg-cream-edge: #8d8b83;
+  --ksm-bg-white-center: #ffffff;
+  --ksm-bg-white-edge: #a4a4a4;
+
+  /* Warm Focal & Terracotta Accents */
+  --ksm-orb-core: #fa8240;
+  --ksm-glow-amber: #fd8a4a;
+  --ksm-terracotta: #d97757;
+  --ksm-peach-hi: #ff9c75;
+  --ksm-text-warm: #ea8c68;
+  --ksm-flare-gold: #fab364;
+  --ksm-ring-stroke: #ffcdb8;
+
+  /* UI Glass & Typography */
+  --ksm-glass-bg: rgba(14, 14, 16, 0.88);
+  --ksm-glass-border: rgba(255, 255, 255, 0.22);
+  --ksm-hover-pill: rgba(255, 255, 255, 0.07);
+  --ksm-check-blue: #0776ef;
+  --ksm-text-primary: #f7f7f6;
+  --ksm-text-muted: #8e8e93;
+  --ksm-text-on-cream: #1a1917;
+
+  /* Easing Curves */
+  --ksm-ease-whip-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ksm-ease-whip-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ksm-ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Vignette Canvases */
+.ksm-stage-dark {
+  background: radial-gradient(ellipse at center, var(--ksm-bg-stage-center) 0%, var(--ksm-bg-void) 74%);
+}
+
+.ksm-stage-cream {
+  background: radial-gradient(ellipse at center, var(--ksm-bg-cream-center) 0%, #b8b2a6 68%, #4a4740 100%);
+}
+
+.ksm-stage-white {
+  background: radial-gradient(ellipse at center, var(--ksm-bg-white-center) 0%, #dedede 68%, var(--ksm-bg-white-edge) 100%);
+}
+
+/* Optical Effects */
+.ksm-chromatic-split {
+  text-shadow:
+    -2px 0 0 rgba(0, 220, 255, 0.45),
+    2px 0 0 rgba(255, 70, 40, 0.45);
+}
+
+.ksm-crt-grille {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.24) 0px,
+    rgba(0, 0, 0, 0.24) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: multiply;
+}
+
+.ksm-focal-orb {
+  background: radial-gradient(circle, #fff3e6 0%, var(--ksm-orb-core) 45%, rgba(253, 138, 74, 0) 75%);
+  box-shadow: 0 0 28px 6px rgba(253, 138, 74, 0.55);
+  border-radius: 9999px;
+}
+
+/* Keyframes */
+@keyframes ksmWordUnblur {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(6px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ksmGlowCondense {
+  0% {
+    opacity: 0.9;
+    background: rgba(253, 138, 74, 0.42);
+    border-color: rgba(255, 180, 120, 0.95);
+    box-shadow: 0 0 46px rgba(250, 130, 64, 0.72);
+    transform: scale(0.95);
+  }
+  45% {
+    opacity: 1;
+    background: rgba(253, 138, 74, 0.24);
+    box-shadow: 0 0 30px rgba(250, 130, 64, 0.45);
+    transform: scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    background: var(--ksm-glass-bg);
+    border-color: var(--ksm-glass-border);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+    transform: scale(1);
+  }
+}
+
+@keyframes ksmShockwaveRing {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.84) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.62) rotate(14deg);
+  }
+}
+
+@keyframes ksmCodeLineReveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    filter: blur(10px);
+  }
+  70% {
+    filter: blur(3px);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    filter: blur(0px);
+  }
+}
